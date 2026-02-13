@@ -1,0 +1,63 @@
+Authentication Flow Completed Successfully
+
+
+STEP 1: LOGIN
+
+
+Command:
+curl -X POST http://localhost:3000/auth/login -H "Content-Type: application/json" -d '{"email":"supritkumar039@gmail.com","password":"suprit123"}'
+
+Response:
+{"message":"OTP sent","loginSessionId":"gl8gk"}
+
+
+
+STEP 2: VERIFY OTP
+
+Command:
+curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp -H "Content-Type: application/json" -d '{"loginSessionId":"6h2e0s","otp":"533210"}'
+
+Response:
+{"message":"OTP verified","sessionId":"YOUR_LOGIN_SESSION_ID"}
+
+
+
+STEP 3: GENERATE JWT TOKEN
+
+
+Command:
+curl -b cookies.txt -X POST http://localhost:3000/auth/token
+
+Response:
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InN1cHJpdGt1bWFyMDM5QGdtYWlsLmNvbSIsInNlc3Npb25JZCI6IjZoMmUwcyIsImlhdCI6MTc3MDk4OTQ2NSwiZXhwIjoxNzcwOTkwMzY1fQ.shTITX5Cek1VByeRY5r91NMGCkoOcEJlC7-YoY7VT6k","expires_in":900}
+
+
+
+STEP 4: ACCESS PROTECTED ROUTE
+
+
+Command:
+curl -H "Authorization: Bearer YOUR_GENERATED_JWT_TOKEN" http://localhost:3000/protected
+
+Response:
+{
+  "message": "Access granted",
+  "user": {
+    "email": "supritkumar039@gmail.com",
+    "sessionId": "6h2e0s",
+    "iat": 1770989465,
+    "exp": 1770990365
+  },
+  "success_flag": "FLAG-c3Vwcml0a3VtYXIwMzlAZ21haWwuY29tX0NPTVBMRVRFRF9BU1NJR05NRU5U"
+}
+
+
+FINAL RESULT
+
+
+The authentication flow was successfully completed:
+ Login successful
+OTP verified
+ Session cookie exchanged for JWT
+ Protected route accessed
+ Success flag generated

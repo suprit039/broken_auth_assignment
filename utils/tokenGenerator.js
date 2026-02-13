@@ -10,9 +10,13 @@ const generateToken = async (email) => {
       .update(email)
       .digest("base64");
   } catch (error) {
-    // THE BUG: Empty catch block.
-    // Error is swallowed and undefined is returned.
-  }
+  console.error("Token error:", error);
+  return res.status(500).json({
+    status: "error",
+    message: "Token generation failed",
+  });
+}
+
 };
 
 module.exports = { generateToken };
